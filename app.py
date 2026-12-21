@@ -34,19 +34,19 @@ h1, h2, h3 { color: #4da3ff !important; }
 </style>
 """, unsafe_allow_html=True)
 
-# ---------- Session state: keeps data between page changes ----------
-DEFAULTS = {"raw_df": None, "file_name": None, "split": None,
-            "results": {}, "pipelines": {}, "prediction": None}
-for key, value in DEFAULTS.items():
-    if key not in st.session_state:
-        st.session_state[key] = value
-
 
 def need_dataset():
     """Stop the page with a clear message if no valid dataset is loaded."""
     if st.session_state.raw_df is None:
         st.warning("No dataset uploaded yet. Go to **Upload Dataset** and upload a CSV file.")
         st.stop()
+
+# ---------- Session state: keeps data between page changes ----------
+DEFAULTS = {"raw_df": None, "file_name": None, "split": None,
+            "results": {}, "pipelines": {}, "prediction": None}
+for key, value in DEFAULTS.items():
+    if key not in st.session_state:
+        st.session_state[key] = value
 
 
 def need_split():
